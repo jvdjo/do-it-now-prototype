@@ -8,17 +8,37 @@ Protótipo e aplicativo mobile Android funcional (**React Native + Expo**) da ap
 
 - `index.html`: Protótipo web estático original.
 - `mobile/`: Aplicativo mobile Android funcional construído com **React Native + Expo**.
+- `mobile/DoItNow-v2.0.0.apk`: Instalador Android (`.apk`) pronto para instalar e testar diretamente no celular.
 
 ---
 
-## Como usar o aplicativo no próprio celular Android (Passo a Passo)
+## Como testar o aplicativo mobile Android
 
-### 1. Pré-requisitos
+Você pode testar o app de **três formas**: instalando o **APK pronto** direto no celular (mais simples), executando pelo **Expo Go** (modo desenvolvimento) ou abrindo a versão **Web** no computador.
+
+---
+
+### Opção 1: Instalar direto pelo APK no celular Android (Recomendado)
+
+Não precisa de computador, Node.js nem Expo Go:
+
+1. Baixe o arquivo [`mobile/DoItNow-v2.0.0.apk`](./mobile/DoItNow-v2.0.0.apk) diretamente no seu celular Android (pelo navegador no GitHub, clicando em **Download raw file**, ou transferindo via cabo/Drive).
+2. Abra o arquivo `DoItNow-v2.0.0.apk` no gerenciador de arquivos ou na barra de notificações do Android.
+3. Se o Android exibir um aviso de segurança, toque em **Configurações** e habilite **Permitir desta fonte** (*Instalar apps desconhecidos*) para o navegador/gerenciador de arquivos usado.
+4. Toque em **Instalar** e, ao finalizar, abra o app **Do It Now**.
+
+> **Dica para testes de usabilidade:** o aplicativo salva os dados localmente no aparelho (`AsyncStorage`) e funciona 100% offline. Entre um participante e outro, você pode restaurar o estado inicial do protótipo diretamente na aba **Menu**.
+
+---
+
+### Opção 2: Executar via Expo Go (Passo a Passo)
+
+#### 1. Pré-requisitos
 - **No computador:** Ter o [Node.js](https://nodejs.org/) instalado.
 - **No celular Android:** Instalar o aplicativo **Expo Go** na [Google Play Store](https://play.google.com/store/apps/details?id=host.exp.exponent).
 - **Rede:** Conectar o celular e o computador na **mesma rede Wi-Fi** (ou usar o modo `--tunnel` caso estejam em redes diferentes).
 
-### 2. Instalar as dependências (apenas na primeira vez)
+#### 2. Instalar as dependências (apenas na primeira vez)
 Abra o terminal na raiz do repositório, entre na pasta `mobile` e instale os pacotes:
 
 ```powershell
@@ -26,7 +46,7 @@ cd mobile
 npm install
 ```
 
-### 3. Iniciar o servidor do aplicativo
+#### 3. Iniciar o servidor do aplicativo
 Ainda dentro da pasta `mobile`, execute:
 
 ```powershell
@@ -43,14 +63,14 @@ npx expo start
 > npx expo start --tunnel
 > ```
 
-### 4. Abrir no celular com o Expo Go
+#### 4. Abrir no celular com o Expo Go
 1. Abra o aplicativo **Expo Go** no seu celular Android.
 2. Escaneie o **QR Code** que apareceu no terminal do computador, **ou** toque em **"Enter URL manually"** (Inserir URL manualmente) e digite o endereço exibido no terminal (por exemplo: `exp://192.168.0.144:8081`).
 3. O aplicativo será compilado e abrirá diretamente na tela do seu celular!
 
 ---
 
-## Como executar no navegador (Teste rápido no PC)
+### Opção 3: Executar no navegador (Teste rápido no PC)
 
 Caso queira testar no navegador do próprio computador:
 
